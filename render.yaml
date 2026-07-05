@@ -1,0 +1,110 @@
+services:
+  - type: worker
+    name: telegram-bot-worker
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      # Core
+      - key: TARGET_GROUP_ID
+        value: -1002707889921
+      - key: ADMIN_CHAT_ID
+        value: 8131176720
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DB_TYPE
+        value: postgresql
+
+      # Security (auto-generated)
+      - key: SECRET_KEY_OVERRIDE
+        generateValue: true
+      - key: DASHBOARD_AUTH_TOKEN
+        generateValue: true
+
+      # Performance
+      - key: PROCESSING_WORKERS
+        value: 4
+      - key: ENTITY_CACHE_MAX_SIZE
+        value: 5000
+      - key: PROCESSED_HASHES_MAX_SIZE
+        value: 20000
+      - key: GC_INTERVAL
+        value: 300
+      - key: PREFILTER_ENABLED
+        value: true
+      - key: PREFILTER_MIN_WORDS
+        value: 3
+      - key: MEMORY_THRESHOLD_MB
+        value: 512
+
+      # Optional monitoring
+      - key: PROMETHEUS_ENABLED
+        value: false
+      - key: SENTRY_DSN
+        value: ""
+
+      # ========== ACCOUNTS ==========
+      # MAIN
+      - key: MAIN_API_ID
+        value: 29508560
+      - key: MAIN_API_HASH
+        value: 35d503fdaced793b421d35aa32a6edbf
+      - key: MAIN_PHONE
+        value: +966578568011
+      - key: MAIN_SESSION_NAME
+        value: main_account
+
+      # ACCOUNT 1
+      - key: ACCOUNT_1_API_ID
+        value: 37401332
+      - key: ACCOUNT_1_API_HASH
+        value: 1ffd5db938e0de4e333a2c77e7c1f33c
+      - key: ACCOUNT_1_PHONE
+        value: +967770098642
+      - key: ACCOUNT_1_SESSION_NAME
+        value: account1
+
+      # ACCOUNT 2
+      - key: ACCOUNT_2_API_ID
+        value: 24476549
+      - key: ACCOUNT_2_API_HASH
+        value: e8ec85f44d32a572c8d3bf67ad9a0b07
+      - key: ACCOUNT_2_PHONE
+        value: +966573082911
+      - key: ACCOUNT_2_SESSION_NAME
+        value: account2
+
+      # ACCOUNT 3
+      - key: ACCOUNT_3_API_ID
+        value: 29723861
+      - key: ACCOUNT_3_API_HASH
+        value: 89c8d8880d4c4ddd6e04c0f944619384
+      - key: ACCOUNT_3_PHONE
+        value: +966540413854
+      - key: ACCOUNT_3_SESSION_NAME
+        value: account3
+
+      # ACCOUNT 4
+      - key: ACCOUNT_4_API_ID
+        value: 26581091
+      - key: ACCOUNT_4_API_HASH
+        value: 904d8f35a501653e53e08bf7268d1f1f
+      - key: ACCOUNT_4_PHONE
+        value: +967736859022
+      - key: ACCOUNT_4_SESSION_NAME
+        value: account4
+
+      # ACCOUNT 5
+      - key: ACCOUNT_5_API_ID
+        value: 26768049
+      - key: ACCOUNT_5_API_HASH
+        value: 5dd55fb917cb2c22e6883dbd8f74ca9c
+      - key: ACCOUNT_5_PHONE
+        value: +966531659570
+      - key: ACCOUNT_5_SESSION_NAME
+        value: account5
+
+    databases:
+      - name: bot-db
+        databaseName: bot_db
+        plan: starter
